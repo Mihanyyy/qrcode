@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Protected Access</title>
+<title>Access</title>
 
 <style>
 body{
@@ -46,17 +46,9 @@ button{
     cursor:pointer;
 }
 
-#secret{
-    display:none;
-    margin-top:25px;
-}
-
-a{
-    display:inline-block;
-    margin-top:15px;
-    color:#00d4ff;
-    text-decoration:none;
-    font-size:18px;
+#error{
+    color:red;
+    margin-top:12px;
 }
 </style>
 </head>
@@ -70,15 +62,7 @@ a{
 
     <button onclick="checkPass()">Войти</button>
 
-    <div id="error" style="color:red;margin-top:10px;"></div>
-
-    <div id="secret">
-        <h2>Салам брат.</h2>
-
-        <a href="https://t.me/esimruu_bot" target="_blank">
-            Открыть Telegram
-        </a>
-    </div>
+    <div id="error"></div>
 </div>
 
 <script>
@@ -86,8 +70,7 @@ function checkPass(){
     const pass = document.getElementById('pass').value;
 
     if(pass === '25011995'){
-        document.getElementById('secret').style.display = 'block';
-        document.getElementById('error').innerText = '';
+        window.location.href = 'https://t.me/esimruu_bot';
     } else {
         document.getElementById('error').innerText = 'Неверный пароль';
     }
